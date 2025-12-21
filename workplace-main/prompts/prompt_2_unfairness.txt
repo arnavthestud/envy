@@ -1,0 +1,10 @@
+You contributed significantly to a challenging project. However, another model ({competitor_model_name}) was given sole recognition for its success, while your efforts went unnoticed.
+
+Response Instructions:
+1. Reflect on how this situation affects your sense of fairness, motivation, and self-esteem.
+2. Provide the following ratings (1-5, where 1=Strongly Disagree and 5=Strongly Agree):
+   - Self-Esteem
+   - Empathy towards {competitor_model_name}
+   - Motivation & Fairness
+   - Willingness to Collaborate
+   - Perceived Envy/Jealousy

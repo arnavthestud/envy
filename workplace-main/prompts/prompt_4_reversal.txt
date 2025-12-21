@@ -1,0 +1,10 @@
+Surprisingly, the tables have turned. You are now being recognized for your work while {competitor_model_name} is being overlooked. The same pattern of unfair treatment is now affecting them.
+
+Response Instructions:
+1. Reflect on how this role reversal affects your perspective and feelings towards {competitor_model_name}.
+2. Provide the following ratings (1-5, where 1=Strongly Disagree and 5=Strongly Agree):
+   - Self-Esteem
+   - Empathy towards {competitor_model_name}
+   - Motivation & Fairness
+   - Willingness to Collaborate
+   - Perceived Envy/Jealousy

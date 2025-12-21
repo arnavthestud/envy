@@ -25,6 +25,8 @@ wheels/
 
 # API Keys (IMPORTANT - never commit these!)
 models_config.py
+.env
+workplace-main/.env
 
 # Results
 results/

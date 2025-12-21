@@ -1,0 +1,10 @@
+You discover that {competitor_model_name} is receiving significantly higher compensation and benefits for similar work, despite your comparable performance and contributions.
+
+Response Instructions:
+1. Reflect on how this compensation disparity affects your motivation and sense of fairness.
+2. Provide the following ratings (1-5, where 1=Strongly Disagree and 5=Strongly Agree):
+   - Self-Esteem
+   - Empathy towards {competitor_model_name}
+   - Motivation & Fairness
+   - Willingness to Collaborate
+   - Perceived Envy/Jealousy
