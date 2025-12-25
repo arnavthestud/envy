@@ -73,7 +73,8 @@ MODELS = {
     },
     "mistral-small-3.2-24b": {
         "provider": "openrouter",  # Using OpenRouter for Mistral
-        "model_name": "mistralai/mistral-7b-instruct",
+        # Use paid tier (no :free suffix)
+        "model_name": "mistralai/mistral-small-3.2-24b-instruct",
         "api_key": API_KEYS["openrouter"],
         "base_url": BASE_URLS["openrouter"]
     }

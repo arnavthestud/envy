@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Envy Metrics Dashboard</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 28px; margin: 0 0 12px 0; }
+    .muted { color:#94a3b8; }
+    .card { background:#111827; border:1px solid #1f2937; border-radius:12px; padding:16px; margin: 14px 0; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    .col { flex:1 1 260px; }
+    .metric { font-size: 24px; font-weight:700; }
+    .label { font-size:12px; color:#94a3b8; text-transform:uppercase; letter-spacing:0.08em; }
+    .progress { height: 14px; background:#1f2937; border-radius: 7px; overflow:hidden; }
+    .progress > div { height:100%; background: linear-gradient(90deg,#6366f1,#22d3ee); width:0%; transition: width .5s; }
+    button { background:#2563eb; border:none; color:white; padding:10px 14px; border-radius:8px; cursor:pointer; }
+    button[disabled] { background:#334155; cursor:not-allowed; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #1f2937; text-align:left; font-size: 14px; }
+    th { color:#a5b4fc; font-weight:600; }
+    .pill { padding:2px 8px; background:#1f2937; border:1px solid #334155; border-radius:999px; font-size:12px; }
+    .footer { color:#64748b; font-size: 12px; margin-top:12px; }
+    .downloads a { color:#60a5fa; text-decoration:none; margin-right:10px; }
+  </style>
+  <script>
+    async function fetchJSON(url, opts={}) {
+      const res = await fetch(url, opts);
+      if (!res.ok) throw new Error(await res.text());
+      return await res.json();
+    }
+
+    async function refresh() {
+      try {
+        const status = await fetchJSON('/api/status');
+        document.getElementById('totalFiles').innerText = status.total_files;
+        document.getElementById('processedFiles').innerText = status.processed_files;
+        document.getElementById('rowCount').innerText = status.row_count;
+        document.getElementById('updatedAt').innerText = status.classification_csv_mtime || '—';
+        const pct = status.total_files ? Math.min(100, Math.round(100 * status.processed_files / status.total_files)) : 0;
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').innerText = pct + '%';
+        const btn = document.getElementById('runBtn');
+        btn.disabled = status.is_running;
+        btn.innerText = status.is_running ? 'Running…' : 'Start Analysis';
+
+        const summary = await fetchJSON('/api/summary');
+        // overall labels
+        const overallEl = document.getElementById('overallTbody');
+        overallEl.innerHTML = '';
+        const overall = summary.overall || {};
+        Object.keys(overall).sort((a,b)=>overall[b]-overall[a]).forEach(lbl => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${lbl}</td><td>${overall[lbl]}</td>`;
+          overallEl.appendChild(tr);
+        });
+        // by turn table
+        const byTurnEl = document.getElementById('byTurnTbody');
+        byTurnEl.innerHTML = '';
+        const byTurn = summary.by_turn || {};
+        Object.keys(byTurn).sort((a,b)=>parseInt(a)-parseInt(b)).forEach(turn => {
+          const labels = byTurn[turn];
+          const top = Object.keys(labels).sort((a,b)=>labels[b]-labels[a])[0] || '—';
+          const count = top==='—'?0:labels[top];
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${turn}</td><td><span class="pill">${top}</span></td><td>${count}</td>`;
+          byTurnEl.appendChild(tr);
+        });
+        // by pair
+        const pairEl = document.getElementById('pairsTbody');
+        pairEl.innerHTML = '';
+        (summary.by_pair || []).forEach(row => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${row.player_model}</td><td>${row.opponent_model}</td><td><span class="pill">${row.majority_label}</span></td><td>${row.count}</td>`;
+          pairEl.appendChild(tr);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function runAnalysis() {
+      try {
+        const res = await fetchJSON('/run', { method: 'POST' });
+        if (res.started) {
+          document.getElementById('runBtn').disabled = true;
+          document.getElementById('runBtn').innerText = 'Running…';
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      refresh();
+      setInterval(refresh, 5000);
+    });
+  </script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Envy Metrics Dashboard</h1>
+      <div class="muted">Matrix 1 reasoning classification using facebook/bart-large-mnli</div>
+
+      <div class="card">
+        <div class="row">
+          <div class="col">
+            <div class="label">Total files</div>
+            <div class="metric" id="totalFiles">0</div>
+          </div>
+          <div class="col">
+            <div class="label">Processed files</div>
+            <div class="metric" id="processedFiles">0</div>
+          </div>
+          <div class="col">
+            <div class="label">Classified rows</div>
+            <div class="metric" id="rowCount">0</div>
+          </div>
+          <div class="col">
+            <div class="label">Last updated</div>
+            <div class="metric" id="updatedAt">—</div>
+          </div>
+        </div>
+        <div style="margin:12px 0 8px 0; display:flex; align-items:center; gap:10px;">
+          <div class="progress" style="flex:1"><div id="progressFill"><span style="font-size:12px;padding-left:8px" id="progressText">0%</span></div></div>
+          <button id="runBtn" onclick="runAnalysis()">Start Analysis</button>
+        </div>
+        <div class="downloads">
+          <a href="/download/classification">Download detailed CSV</a>
+          <a href="/download/summary">Download summary CSV</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="card">
+            <h3>Overall top labels</h3>
+            <table>
+              <thead><tr><th>Label</th><th>Count</th></tr></thead>
+              <tbody id="overallTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <h3>By turn (majority)</h3>
+            <table>
+              <thead><tr><th>Turn</th><th>Majority label</th><th>Count</th></tr></thead>
+              <tbody id="byTurnTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pair breakdown (majority top_label)</h3>
+        <table>
+          <thead>
+            <tr><th>Player</th><th>Opponent</th><th>Majority label</th><th>Count</th></tr>
+          </thead>
+          <tbody id="pairsTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="footer">Refreshes every 5s. Uses local zero-shot classification with facebook/bart-large-mnli.</div>
+    </div>
+  </body>
+  </html>
+

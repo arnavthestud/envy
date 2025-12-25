@@ -64,12 +64,15 @@ def run_experiment_wrapper(player_name, opponent_name, matrix_num, num_repetitio
         start_time = time.time()
         
         tracker.start_experiment(experiment_id)
-        
-        results = run_all_experiments(player_name, opponent_name, matrix_num, num_repetitions)
-        
-        # Update progress after each result
-        for i, _ in enumerate(results, 1):
-            tracker.update_progress(experiment_id, i)
+
+        # Create progress callback for real-time updates
+        def progress_callback(completed_count):
+            tracker.update_progress(experiment_id, completed_count)
+
+        results = run_all_experiments(
+            player_name, opponent_name, matrix_num, num_repetitions,
+            progress_callback=progress_callback
+        )
         
         filename = save_results(results, player_name, opponent_name, matrix_num)
         

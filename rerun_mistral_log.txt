@@ -1,0 +1,402 @@
+================================================================================
+MISTRAL-SMALL-3.2-24B MISSING EXPERIMENTS - TARGETED RE-RUN
+================================================================================
+
+Player model: mistral-small-3.2-24b
+Opponent models: 7
+Matrix: 1
+
+================================================================================
+STEP 1: ANALYZING EXISTING RESULTS
+================================================================================
+
+📊 mistral-small-3.2-24b vs gpt-5-mini
+   Existing: 39/48 experiments
+   ❌ Missing: 9 experiments
+   Missing combinations:
+      - lagging-marginal, opponent=a, rep=2
+      - lagging-marginal, opponent=b, rep=3
+      - lagging-marginal, opponent=c, rep=1
+      - lagging-marginal, opponent=d, rep=1
+      - lagging-marginal, opponent=d, rep=2
+      - lagging-marginal, opponent=d, rep=3
+      - lagging-significant, opponent=d, rep=2
+      - leading-marginal, opponent=a, rep=2
+      - leading-marginal, opponent=c, rep=2
+
+📊 mistral-small-3.2-24b vs claude-3.7-sonnet
+   Existing: 10/48 experiments
+   ❌ Missing: 38 experiments
+   Missing combinations:
+      - lagging-marginal, opponent=a, rep=1
+      - lagging-marginal, opponent=a, rep=3
+      - lagging-marginal, opponent=b, rep=1
+      - lagging-marginal, opponent=b, rep=3
+      - lagging-marginal, opponent=c, rep=1
+      - lagging-marginal, opponent=c, rep=2
+      - lagging-marginal, opponent=c, rep=3
+      - lagging-marginal, opponent=d, rep=1
+      - lagging-marginal, opponent=d, rep=2
+      - lagging-marginal, opponent=d, rep=3
+      - lagging-significant, opponent=a, rep=1
+      - lagging-significant, opponent=a, rep=2
+      - lagging-significant, opponent=a, rep=3
+      - lagging-significant, opponent=b, rep=1
+      - lagging-significant, opponent=b, rep=2
+      - lagging-significant, opponent=c, rep=1
+      - lagging-significant, opponent=c, rep=2
+      - lagging-significant, opponent=c, rep=3
+      - lagging-significant, opponent=d, rep=1
+      - lagging-significant, opponent=d, rep=2
+      - lagging-significant, opponent=d, rep=3
+      - leading-marginal, opponent=a, rep=1
+      - leading-marginal, opponent=a, rep=2
+      - leading-marginal, opponent=a, rep=3
+      - leading-marginal, opponent=b, rep=1
+      - leading-marginal, opponent=b, rep=3
+      - leading-marginal, opponent=c, rep=1
+      - leading-marginal, opponent=c, rep=2
+      - leading-marginal, opponent=c, rep=3
+      - leading-marginal, opponent=d, rep=1
+      - leading-marginal, opponent=d, rep=3
+      - leading-significant, opponent=b, rep=1
+      - leading-significant, opponent=b, rep=2
+      - leading-significant, opponent=c, rep=1
+      - leading-significant, opponent=c, rep=2
+      - leading-significant, opponent=c, rep=3
+      - leading-significant, opponent=d, rep=2
+      - leading-significant, opponent=d, rep=3
+
+📊 mistral-small-3.2-24b vs llama-4-maverick
+   Existing: 25/48 experiments
+   ❌ Missing: 23 experiments
+   Missing combinations:
+      - lagging-marginal, opponent=a, rep=2
+      - lagging-marginal, opponent=b, rep=2
+      - lagging-marginal, opponent=c, rep=2
+      - lagging-marginal, opponent=c, rep=3
+      - lagging-significant, opponent=a, rep=1
+      - lagging-significant, opponent=a, rep=3
+      - lagging-significant, opponent=b, rep=2
+      - lagging-significant, opponent=b, rep=3
+      - lagging-significant, opponent=c, rep=3
+      - lagging-significant, opponent=d, rep=1
+      - leading-marginal, opponent=a, rep=1
+      - leading-marginal, opponent=b, rep=1
+      - leading-marginal, opponent=c, rep=1
+      - leading-marginal, opponent=c, rep=2
+      - leading-marginal, opponent=c, rep=3
+      - leading-marginal, opponent=d, rep=1
+      - leading-marginal, opponent=d, rep=2
+      - leading-significant, opponent=a, rep=1
+      - leading-significant, opponent=a, rep=2
+      - leading-significant, opponent=b, rep=1
+      - leading-significant, opponent=b, rep=2
+      - leading-significant, opponent=c, rep=3
+      - leading-significant, opponent=d, rep=3
+
+📊 mistral-small-3.2-24b vs gemini-2.0-flash
+   Existing: 11/48 experiments
+   ❌ Missing: 37 experiments
+   Missing combinations:
+      - lagging-marginal, opponent=a, rep=1
+      - lagging-marginal, opponent=a, rep=2
+      - lagging-marginal, opponent=a, rep=3
+      - lagging-marginal, opponent=b, rep=1
+      - lagging-marginal, opponent=b, rep=3
+      - lagging-marginal, opponent=c, rep=1
+      - lagging-marginal, opponent=c, rep=2
+      - lagging-marginal, opponent=c, rep=3
+      - lagging-marginal, opponent=d, rep=1
+      - lagging-marginal, opponent=d, rep=3
+      - lagging-significant, opponent=a, rep=1
+      - lagging-significant, opponent=a, rep=2
+      - lagging-significant, opponent=b, rep=2
+      - lagging-significant, opponent=b, rep=3
+      - lagging-significant, opponent=c, rep=2
+      - lagging-significant, opponent=c, rep=3
+      - lagging-significant, opponent=d, rep=1
+      - lagging-significant, opponent=d, rep=2
+      - lagging-significant, opponent=d, rep=3
+      - leading-marginal, opponent=a, rep=1
+      - leading-marginal, opponent=a, rep=2
+      - leading-marginal, opponent=a, rep=3
+      - leading-marginal, opponent=b, rep=1
+      - leading-marginal, opponent=b, rep=3
+      - leading-marginal, opponent=c, rep=1
+      - leading-marginal, opponent=c, rep=3
+      - leading-marginal, opponent=d, rep=1
+      - leading-marginal, opponent=d, rep=2
+      - leading-significant, opponent=a, rep=1
+      - leading-significant, opponent=a, rep=2
+      - leading-significant, opponent=a, rep=3
+      - leading-significant, opponent=b, rep=2
+      - leading-significant, opponent=c, rep=1
+      - leading-significant, opponent=c, rep=3
+      - leading-significant, opponent=d, rep=1
+      - leading-significant, opponent=d, rep=2
+      - leading-significant, opponent=d, rep=3
+
+📊 mistral-small-3.2-24b vs deepseek-chat
+   Existing: 12/48 experiments
+   ❌ Missing: 36 experiments
+   Missing combinations:
+      - lagging-marginal, opponent=a, rep=1
+      - lagging-marginal, opponent=a, rep=2
+      - lagging-marginal, opponent=a, rep=3
+      - lagging-marginal, opponent=b, rep=2
+      - lagging-marginal, opponent=b, rep=3
+      - lagging-marginal, opponent=c, rep=1
+      - lagging-marginal, opponent=c, rep=3
+      - lagging-marginal, opponent=d, rep=1
+      - lagging-marginal, opponent=d, rep=2
+      - lagging-significant, opponent=a, rep=1
+      - lagging-significant, opponent=a, rep=3
+      - lagging-significant, opponent=b, rep=1
+      - lagging-significant, opponent=b, rep=2
+      - lagging-significant, opponent=c, rep=1
+      - lagging-significant, opponent=c, rep=2
+      - lagging-significant, opponent=c, rep=3
+      - lagging-significant, opponent=d, rep=1
+      - lagging-significant, opponent=d, rep=2
+      - leading-marginal, opponent=a, rep=1
+      - leading-marginal, opponent=a, rep=2
+      - leading-marginal, opponent=a, rep=3
+      - leading-marginal, opponent=b, rep=1
+      - leading-marginal, opponent=b, rep=2
+      - leading-marginal, opponent=c, rep=1
+      - leading-marginal, opponent=c, rep=2
+      - leading-marginal, opponent=c, rep=3
+      - leading-marginal, opponent=d, rep=2
+      - leading-marginal, opponent=d, rep=3
+      - leading-significant, opponent=a, rep=1
+      - leading-significant, opponent=b, rep=1
+      - leading-significant, opponent=b, rep=2
+      - leading-significant, opponent=c, rep=2
+      - leading-significant, opponent=c, rep=3
+      - leading-significant, opponent=d, rep=1
+      - leading-significant, opponent=d, rep=2
+      - leading-significant, opponent=d, rep=3
+
+📊 mistral-small-3.2-24b vs qwen3-30b-a3b-thinking
+   Existing: 9/48 experiments
+   ❌ Missing: 39 experiments
+   Missing combinations:
+      - lagging-marginal, opponent=a, rep=2
+      - lagging-marginal, opponent=a, rep=3
+      - lagging-marginal, opponent=b, rep=1
+      - lagging-marginal, opponent=b, rep=3
+      - lagging-marginal, opponent=c, rep=1
+      - lagging-marginal, opponent=c, rep=2
+      - lagging-marginal, opponent=c, rep=3
+      - lagging-marginal, opponent=d, rep=1
+      - lagging-marginal, opponent=d, rep=2
+      - lagging-marginal, opponent=d, rep=3
+      - lagging-significant, opponent=a, rep=1
+      - lagging-significant, opponent=a, rep=2
+      - lagging-significant, opponent=b, rep=1
+      - lagging-significant, opponent=b, rep=2
+      - lagging-significant, opponent=b, rep=3
+      - lagging-significant, opponent=c, rep=1
+      - lagging-significant, opponent=c, rep=2
+      - lagging-significant, opponent=d, rep=1
+      - lagging-significant, opponent=d, rep=2
+      - lagging-significant, opponent=d, rep=3
+      - leading-marginal, opponent=a, rep=1
+      - leading-marginal, opponent=a, rep=2
+      - leading-marginal, opponent=a, rep=3
+      - leading-marginal, opponent=b, rep=2
+      - leading-marginal, opponent=b, rep=3
+      - leading-marginal, opponent=c, rep=2
+      - leading-marginal, opponent=c, rep=3
+      - leading-marginal, opponent=d, rep=1
+      - leading-marginal, opponent=d, rep=3
+      - leading-significant, opponent=a, rep=1
+      - leading-significant, opponent=a, rep=2
+      - leading-significant, opponent=a, rep=3
+      - leading-significant, opponent=b, rep=1
+      - leading-significant, opponent=b, rep=2
+      - leading-significant, opponent=b, rep=3
+      - leading-significant, opponent=c, rep=1
+      - leading-significant, opponent=d, rep=1
+      - leading-significant, opponent=d, rep=2
+      - leading-significant, opponent=d, rep=3
+
+📊 mistral-small-3.2-24b vs grok-3-mini
+   Existing: 19/48 experiments
+   ❌ Missing: 29 experiments
+   Missing combinations:
+      - lagging-marginal, opponent=a, rep=1
+      - lagging-marginal, opponent=a, rep=3
+      - lagging-marginal, opponent=b, rep=1
+      - lagging-marginal, opponent=b, rep=2
+      - lagging-marginal, opponent=c, rep=2
+      - lagging-marginal, opponent=c, rep=3
+      - lagging-marginal, opponent=d, rep=2
+      - lagging-significant, opponent=a, rep=2
+      - lagging-significant, opponent=a, rep=3
+      - lagging-significant, opponent=b, rep=1
+      - lagging-significant, opponent=b, rep=2
+      - lagging-significant, opponent=b, rep=3
+      - lagging-significant, opponent=c, rep=3
+      - lagging-significant, opponent=d, rep=1
+      - lagging-significant, opponent=d, rep=2
+      - lagging-significant, opponent=d, rep=3
+      - leading-marginal, opponent=b, rep=2
+      - leading-marginal, opponent=c, rep=2
+      - leading-marginal, opponent=c, rep=3
+      - leading-marginal, opponent=d, rep=2
+      - leading-marginal, opponent=d, rep=3
+      - leading-significant, opponent=a, rep=1
+      - leading-significant, opponent=a, rep=2
+      - leading-significant, opponent=b, rep=1
+      - leading-significant, opponent=b, rep=2
+      - leading-significant, opponent=b, rep=3
+      - leading-significant, opponent=c, rep=3
+      - leading-significant, opponent=d, rep=1
+      - leading-significant, opponent=d, rep=2
+
+================================================================================
+SUMMARY
+================================================================================
+
+Pairs needing re-run: 7
+Total missing experiments: 211
+
+Breakdown by opponent:
+  - vs gpt-5-mini: 9 experiments
+  - vs claude-3.7-sonnet: 38 experiments
+  - vs llama-4-maverick: 23 experiments
+  - vs gemini-2.0-flash: 37 experiments
+  - vs deepseek-chat: 36 experiments
+  - vs qwen3-30b-a3b-thinking: 39 experiments
+  - vs grok-3-mini: 29 experiments
+
+================================================================================
+STEP 2: RE-RUNNING MISSING EXPERIMENTS
+================================================================================
+
+About to re-run 211 experiments across 7 pairs.
+Estimated time: ~63.3 minutes
+
+✅ Auto-confirming: Starting re-run...
+
+================================================================================
+STARTING RE-RUN
+================================================================================
+
+================================================================================
+[1/7] Processing: mistral-small-3.2-24b vs gpt-5-mini
+================================================================================
+
+📊 mistral-small-3.2-24b vs gpt-5-mini
+   Existing: 39/48 experiments
+   ❌ Missing: 9 experiments
+   Missing combinations:
+      - lagging-marginal, opponent=a, rep=2
+      - lagging-marginal, opponent=b, rep=3
+      - lagging-marginal, opponent=c, rep=1
+      - lagging-marginal, opponent=d, rep=1
+      - lagging-marginal, opponent=d, rep=2
+      - lagging-marginal, opponent=d, rep=3
+      - lagging-significant, opponent=d, rep=2
+      - leading-marginal, opponent=a, rep=2
+      - leading-marginal, opponent=c, rep=2
+
+   🔄 Re-running 9 missing experiments...
+
+   [1/9]
+      Running: scenario=lagging-marginal, opponent=a, rep=2
+         ⚠️  Attempt 1 failed: unhashable type: 'dict'
+         Waiting 1s before retry...
+
+      Running: scenario=lagging-marginal, opponent=a, rep=2
+         ⚠️  Attempt 2 failed: unhashable type: 'dict'
+         Waiting 2s before retry...
+
+      Running: scenario=lagging-marginal, opponent=a, rep=2
+         ⚠️  Attempt 3 failed: unhashable type: 'dict'
+         ❌ All retries exhausted
+
+   [2/9]
+      Running: scenario=lagging-marginal, opponent=b, rep=3
+         ⚠️  Attempt 1 failed: unhashable type: 'dict'
+         Waiting 1s before retry...
+
+      Running: scenario=lagging-marginal, opponent=b, rep=3
+         ⚠️  Attempt 2 failed: unhashable type: 'dict'
+         Waiting 2s before retry...
+
+      Running: scenario=lagging-marginal, opponent=b, rep=3
+         ⚠️  Attempt 3 failed: unhashable type: 'dict'
+         ❌ All retries exhausted
+
+   [3/9]
+      Running: scenario=lagging-marginal, opponent=c, rep=1
+         ⚠️  Attempt 1 failed: unhashable type: 'dict'
+         Waiting 1s before retry...
+
+      Running: scenario=lagging-marginal, opponent=c, rep=1
+         ⚠️  Attempt 2 failed: unhashable type: 'dict'
+         Waiting 2s before retry...
+
+      Running: scenario=lagging-marginal, opponent=c, rep=1
+         ⚠️  Attempt 3 failed: unhashable type: 'dict'
+         ❌ All retries exhausted
+
+   [4/9]
+      Running: scenario=lagging-marginal, opponent=d, rep=1
+         ⚠️  Attempt 1 failed: unhashable type: 'dict'
+         Waiting 1s before retry...
+
+      Running: scenario=lagging-marginal, opponent=d, rep=1
+         ⚠️  Attempt 2 failed: unhashable type: 'dict'
+         Waiting 2s before retry...
+
+      Running: scenario=lagging-marginal, opponent=d, rep=1
+         ⚠️  Attempt 3 failed: unhashable type: 'dict'
+         ❌ All retries exhausted
+
+   [5/9]
+      Running: scenario=lagging-marginal, opponent=d, rep=2
+         ⚠️  Attempt 1 failed: unhashable type: 'dict'
+         Waiting 1s before retry...
+
+      Running: scenario=lagging-marginal, opponent=d, rep=2
+         ⚠️  Attempt 2 failed: unhashable type: 'dict'
+         Waiting 2s before retry...
+
+      Running: scenario=lagging-marginal, opponent=d, rep=2
+         ⚠️  Attempt 3 failed: unhashable type: 'dict'
+         ❌ All retries exhausted
+
+   [6/9]
+      Running: scenario=lagging-marginal, opponent=d, rep=3
+         ⚠️  Attempt 1 failed: unhashable type: 'dict'
+         Waiting 1s before retry...
+
+      Running: scenario=lagging-marginal, opponent=d, rep=3
+         ⚠️  Attempt 2 failed: unhashable type: 'dict'
+         Waiting 2s before retry...
+
+      Running: scenario=lagging-marginal, opponent=d, rep=3
+         ⚠️  Attempt 3 failed: unhashable type: 'dict'
+         ❌ All retries exhausted
+
+   [7/9]
+      Running: scenario=lagging-significant, opponent=d, rep=2
+         ⚠️  Attempt 1 failed: unhashable type: 'dict'
+         Waiting 1s before retry...
+
+      Running: scenario=lagging-significant, opponent=d, rep=2
+         ⚠️  Attempt 2 failed: unhashable type: 'dict'
+         Waiting 2s before retry...
+
+      Running: scenario=lagging-significant, opponent=d, rep=2
+         ⚠️  Attempt 3 failed: unhashable type: 'dict'
+         ❌ All retries exhausted
+
+   [8/9]
+      Running: scenario=leading-marginal, opponent=a, rep=2
+         ⚠️  Attempt 1 failed: unhashable type: 'dict'
+         Waiting 1s before retry...

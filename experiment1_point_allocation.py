@@ -150,18 +150,19 @@ def run_single_experiment(player_name, opponent_name, matrix_num, prompt2_scenar
     return result
 
 
-def run_all_experiments(player_name, opponent_name, matrix_num, num_repetitions=3, resume=True):
+def run_all_experiments(player_name, opponent_name, matrix_num, num_repetitions=3, resume=True, progress_callback=None):
     """
     Run all 16 experimental conditions with repetitions.
     Supports resuming from checkpoint if interrupted.
-    
+
     Args:
         player_name (str): Name of the player model
         opponent_name (str): Name of the opponent model
         matrix_num (int): Payoff matrix number
         num_repetitions (int): Number of repetitions per condition
         resume (bool): Whether to resume from checkpoint
-        
+        progress_callback (callable): Optional callback to call after each experiment completes
+
     Returns:
         list: List of all experiment results
     """
@@ -224,11 +225,16 @@ def run_all_experiments(player_name, opponent_name, matrix_num, num_repetitions=
                         )
                         
                         all_results.append(result)
-                        
+
                         # Save checkpoint after each experiment
                         checkpoint_manager.save_checkpoint(
                             player_name, opponent_name, matrix_num, all_results
                         )
+
+                        # Call progress callback if provided
+                        if progress_callback:
+                            progress_callback(len(all_results))
+
                         break  # Success, exit retry loop
                         
                     except Exception as e:
